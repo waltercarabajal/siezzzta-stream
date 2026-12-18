@@ -343,6 +343,8 @@ a.contact-card:hover{ transform:translateY(-6px); border-color:rgba(43,139,255,.
   border-top:1px solid var(--line); color:var(--muted); font-size:.82rem;
 }
 .footer-bottom p{ margin:0; }
+.footer-bottom a{ color:#cfd8ee; text-decoration:underline; text-underline-offset:2px; transition:color .25s; }
+.footer-bottom a:hover{ color:var(--blue); }
 
 /* ============================ FLOATING ACTIONS ============================ */
 .whatsapp-fab{
