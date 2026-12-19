@@ -247,9 +247,9 @@ p{ margin:0 0 1em; }
 .player-foot{ display:flex; align-items:center; justify-content:center; gap:18px; flex-wrap:wrap; margin-top:22px; }
 
 /* ============================ PROGRAMAS ============================ */
-.cards{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+.cards{ display:flex; flex-wrap:wrap; gap:22px; justify-content:center; }
 .card{
-  position:relative; padding:30px 26px 28px; border-radius:var(--radius);
+  position:relative; flex:1 1 300px; max-width:400px; padding:30px 26px 28px; border-radius:var(--radius);
   background:var(--surface); border:1px solid var(--line); overflow:hidden;
   transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, background .35s;
 }
@@ -390,7 +390,6 @@ a.contact-card:hover{ transform:translateY(-6px); border-color:rgba(116,172,223,
 
 /* ============================ RESPONSIVE ============================ */
 @media (max-width:1080px){
-  .cards{ grid-template-columns:repeat(2,1fr); }
   .video-grid{ grid-template-columns:repeat(2,1fr); }
   .contact-grid{ grid-template-columns:repeat(2,1fr); }
 }
@@ -425,7 +424,6 @@ a.contact-card:hover{ transform:translateY(-6px); border-color:rgba(116,172,223,
   .container{ padding-inline:16px; }
   .section{ padding:74px 0; }
   .brand-text{ display:none; }
-  .cards{ grid-template-columns:1fr; }
   .video-grid{ grid-template-columns:1fr; }
   .contact-grid{ grid-template-columns:1fr; }
   .hero-stats{ gap:26px; }
