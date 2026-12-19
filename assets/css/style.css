@@ -87,6 +87,17 @@ p{ margin:0 0 1em; }
 .btn-ghost:hover{ background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.3); }
 .btn.lg{ padding:1em 2em; font-size:1.02rem; }
 
+/* Tecla gráfica EN VIVO (acceso directo al vivo de YouTube) */
+.btn-live{
+  background:rgba(255,255,255,.05); color:#fff; border-color:rgba(206,17,38,.55);
+  box-shadow:0 14px 30px -16px rgba(206,17,38,.9); padding-left:1.45em;
+}
+.btn-live:hover{ background:rgba(206,17,38,.16); border-color:var(--rojo); }
+.btn-live .live-dot{
+  flex:none; width:10px; height:10px; border-radius:50%; background:var(--rojo);
+  box-shadow:0 0 0 0 rgba(206,17,38,.7); animation:pulse 1.8s infinite;
+}
+
 /* ============================ HEADER ============================ */
 .site-header{
   position:fixed; top:0; left:0; right:0; z-index:1000;
