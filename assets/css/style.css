@@ -24,6 +24,15 @@
   /* Blanco patrio (franjas intermedias) */
   --blanco:    #f4f8ff;
 
+  /* Franja de la bandera de Santiago del Estero:
+     celeste · blanco · rojo · blanco · celeste */
+  --flag: linear-gradient(90deg,
+            var(--celeste) 0 25%,
+            var(--blanco)  25% 37.5%,
+            var(--rojo)    37.5% 62.5%,
+            var(--blanco)  62.5% 75%,
+            var(--celeste) 75% 100%);
+
   --radius:   18px;
   --radius-s: 12px;
   --shadow:   0 24px 60px -22px rgba(0,0,0,.85);
@@ -103,6 +112,11 @@ p{ margin:0 0 1em; }
   position:fixed; top:0; left:0; right:0; z-index:1000;
   transition:background .35s, backdrop-filter .35s, box-shadow .35s, padding .35s;
   padding:14px 0;
+}
+/* Franja de la bandera de Santiago del Estero en la parte superior */
+.site-header::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:5px;
+  background:var(--flag); z-index:1; pointer-events:none;
 }
 .site-header.scrolled{
   background:rgba(7,10,18,.82); backdrop-filter:blur(16px) saturate(150%);
@@ -188,6 +202,19 @@ p{ margin:0 0 1em; }
 .hero-inner{ position:relative; z-index:2; }
 .hero-copy{ position:relative; width:100%; margin-inline:auto; text-align:center; }
 
+/* Emblema: bandera de Santiago del Estero con sol incaico */
+.flag-emblem{
+  display:block; width:78px; height:48px; border-radius:9px; position:relative; margin:0 auto 24px;
+  background:var(--flag); box-shadow:0 10px 30px -12px rgba(0,0,0,.85), 0 0 0 1px var(--line);
+  overflow:hidden;
+}
+.flag-emblem::after{
+  content:""; position:absolute; top:50%; left:50%; width:22px; height:22px; transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle, #ffe680 0%, var(--oro) 55%, #d9a400 100%);
+  box-shadow:0 0 14px rgba(241,196,15,.85);
+}
+
 .live-pill{
   display:inline-flex; align-items:center; gap:.6em; padding:.55em 1.25em; border-radius:999px;
   background:rgba(206,17,38,.12); border:1px solid rgba(206,17,38,.4); color:#ffd9dc;
@@ -238,6 +265,11 @@ p{ margin:0 0 1em; }
 .section{ position:relative; padding:100px 0; z-index:2; }
 .section-head{ max-width:680px; margin:0 auto 56px; text-align:center; }
 .section-head p{ color:var(--muted); font-size:1.05rem; }
+/* Subrayado con los colores de la bandera bajo cada título de sección */
+.section-head h2::after{
+  content:""; display:block; width:70px; height:4px; border-radius:4px; margin:18px auto 0;
+  background:var(--flag);
+}
 .eyebrow{
   display:inline-block; font-family:var(--font-head); font-weight:800; font-size:.76rem; letter-spacing:.24em;
   text-transform:uppercase; color:var(--celeste); margin-bottom:14px;
@@ -257,6 +289,10 @@ p{ margin:0 0 1em; }
   content:""; position:absolute; inset:0; opacity:0; transition:opacity .35s;
   background:radial-gradient(120% 90% at 0% 0%, rgba(116,172,223,.20), transparent 60%);
 }
+/* Franja de la bandera en el borde superior de cada tarjeta */
+.card::after{
+  content:""; position:absolute; top:0; left:0; right:0; height:4px; background:var(--flag);
+}
 .card:hover{ transform:translateY(-8px); border-color:rgba(116,172,223,.45); background:var(--surface-2); }
 .card:hover::before{ opacity:1; }
 .card > *{ position:relative; }
@@ -270,16 +306,29 @@ p{ margin:0 0 1em; }
 .ic-blanco { box-shadow:0 0 0 1px rgba(244,248,255,.30),0 16px 30px -18px var(--blanco); }
 .card h3{ font-size:1.35rem; font-weight:800; margin-bottom:.15em; }
 .card-tag{ font-family:var(--font-head); font-size:.74rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:.9em; }
-.card .card-time{
-  display:inline-flex; align-items:center; gap:.5em;
-  margin:0 0 .9em; padding:.34em .85em; border-radius:999px;
-  font-family:var(--font-head); font-weight:700; font-size:.76rem;
-  letter-spacing:.05em; text-transform:uppercase; color:var(--oro);
-  background:rgba(241,196,15,.10); border:1px solid rgba(241,196,15,.30);
-  white-space:nowrap;
-}
-.card .card-time svg{ width:15px; height:15px; flex:none; }
 .card p{ color:#c2cee4; font-size:.96rem; }
+
+/* ============================ PROGRAMACIÓN ============================ */
+.schedule{ background:linear-gradient(180deg, var(--bg), var(--bg-2)); }
+.schedule-list{ max-width:840px; margin-inline:auto; display:grid; gap:12px; }
+.sch-row{
+  position:relative; overflow:hidden;
+  display:grid; grid-template-columns:132px 1fr auto; align-items:center; gap:22px;
+  padding:20px 26px; border-radius:14px;
+  background:var(--surface); border:1px solid var(--line);
+  transition:transform .3s, border-color .3s, background .3s;
+}
+.sch-row::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--flag); }
+.sch-row:hover{ transform:translateX(6px); border-color:rgba(116,172,223,.45); background:var(--surface-2); }
+.sch-time{ font-family:var(--font-head); font-weight:900; font-size:1.22rem; color:var(--oro); }
+.sch-name{ font-family:var(--font-head); font-weight:800; font-size:1.15rem; }
+.sch-day{ color:var(--muted); font-size:.94rem; text-align:right; }
+@media (max-width:760px){
+  .sch-row{ grid-template-columns:1fr; gap:4px; padding:18px 20px; }
+  .sch-time{ font-size:1.05rem; }
+  .sch-name{ font-size:1rem; }
+  .sch-day{ text-align:left; }
+}
 
 /* ============================ VIDEOS ============================ */
 .video-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
