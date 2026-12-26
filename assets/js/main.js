@@ -103,5 +103,36 @@
       });
     }
 
+    /* ---------- Radio en vivo ---------- */
+    var radioBtn = document.getElementById('radioBtn');
+    var radioAudio = document.getElementById('radioAudio');
+
+    if (radioBtn && radioAudio) {
+      var radioLabel = radioBtn.querySelector('.radio-label');
+
+      function setRadioState(playing) {
+        radioBtn.classList.toggle('playing', playing);
+        radioBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        if (radioLabel) radioLabel.textContent = playing ? 'Escuchando en vivo' : 'Escuchar la radio';
+      }
+
+      radioBtn.addEventListener('click', function () {
+        if (radioAudio.paused) {
+          radioAudio.play().then(function () {
+            setRadioState(true);
+          }).catch(function () {
+            setRadioState(false);
+          });
+        } else {
+          radioAudio.pause();
+          setRadioState(false);
+        }
+      });
+
+      radioAudio.addEventListener('playing', function () { setRadioState(true); });
+      radioAudio.addEventListener('pause', function () { setRadioState(false); });
+      radioAudio.addEventListener('error', function () { setRadioState(false); });
+    }
+
   });
 })();
