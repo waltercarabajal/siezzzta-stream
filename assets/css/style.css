@@ -241,7 +241,21 @@ p{ margin:0 0 1em; }
 }
 
 .hero-title{ font-size:clamp(2.7rem,15vw,11rem); font-weight:900; line-height:.92; margin:.35em 0 .25em; letter-spacing:-2px; }
-.hero-title .grad{ display:inline-block; }
+/* Título del hero con los colores y la forma del logo (SIE azul · ZZZ blanco · TA rojo) */
+.hero-title .ht-logo{ display:inline-flex; }
+.hero-title .ht-logo span{
+  -webkit-text-stroke:2px #08141f;
+  paint-order:stroke fill;
+  text-shadow:0 10px 28px rgba(0,0,0,.55), 0 0 34px rgba(116,172,223,.28);
+}
+.hero-title .ht-sie{ color:#2f86e6; }
+.hero-title .ht-z{ color:#f2f7ff; }
+.hero-title .ht-ta{ color:#e02331; }
+.hero-title .ht-stream{
+  display:block; font-size:.34em; letter-spacing:.42em; text-indent:.42em;
+  color:#eef4ff; -webkit-text-stroke:1px #08141f; paint-order:stroke fill;
+  margin-top:.22em;
+}
 
 .hero-claim{
   font-family:var(--font-head); font-weight:800; text-transform:uppercase;
