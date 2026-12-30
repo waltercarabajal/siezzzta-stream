@@ -72,6 +72,24 @@
 
     /* ---------- Contadores animados ---------- */
     var counters = document.querySelectorAll('[data-count]');
+    var subsEl = document.getElementById('statSubs');
+    var subsValue = 0;
+
+    /* Suscriptores en vivo: el endpoint lee el canal de YouTube y cachea 30 min.
+       Si se obtiene el dato después de la animación, se actualiza el número final. */
+    if (subsEl && 'fetch' in window) {
+      fetch('api/suscriptores.php', { headers: { 'Accept': 'application/json' } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !(d.subscribers > 0)) return;
+          subsValue = d.subscribers;
+          subsEl.setAttribute('data-count', String(subsValue));
+          if (subsEl.getAttribute('data-animated') === '1') {
+            subsEl.textContent = subsValue.toLocaleString('es-AR') + '+';
+          }
+        })
+        .catch(function () {});
+    }
 
     function animateCounter(el) {
       var target = parseInt(el.getAttribute('data-count'), 10) || 0;
@@ -83,7 +101,10 @@
         var eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
         el.textContent = Math.round(target * eased).toLocaleString('es-AR');
         if (p < 1) requestAnimationFrame(step);
-        else el.textContent = target.toLocaleString('es-AR') + '+';
+        else {
+          el.textContent = target.toLocaleString('es-AR') + '+';
+          el.setAttribute('data-animated', '1');
+        }
       }
       requestAnimationFrame(step);
     }

@@ -11,3 +11,6 @@ desktop.ini
 # Temporales y logs
 *.log
 *.tmp
+
+# Caché del endpoint de suscriptores
+api/.cache-suscriptores.json
